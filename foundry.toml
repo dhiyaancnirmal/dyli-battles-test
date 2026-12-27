@@ -1,0 +1,19 @@
+# DYLI Battles. `forge test` needs no setup; the fork tests read Base through
+# BASE_RPC_URL, or a public node when it is unset, and send nothing.
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+cache_path = "cache"
+solc_version = "0.8.30"
+evm_version = "prague"
+optimizer = true
+optimizer_runs = 200
+
+[profile.default.fuzz]
+runs = 512
+
+[profile.default.invariant]
+runs = 64
+depth = 128
+fail_on_revert = true
